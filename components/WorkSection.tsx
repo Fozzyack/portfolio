@@ -21,6 +21,17 @@ const projects = [
     },
     {
         number: "02",
+        name: "Bark and Board",
+        type: "Veterinary · Boarding scheduler",
+        description:
+            "A scheduling tool vets use to manage pet boarding bookings, check-ins and check-outs.",
+        className: "bg-[#f6f7f4] text-[#122019]",
+        github: "",
+        website: "https://barkandboard.frasier.dev",
+        stack: "",
+    },
+    {
+        number: "03",
         name: "Solar Quote Tool",
         type: "Product · Web app",
         description:
@@ -31,7 +42,7 @@ const projects = [
         stack: "",
     },
     {
-        number: "03",
+        number: "04",
         name: "Hera's Arena",
         type: "Tournament · Tracking tool",
         description:
@@ -39,17 +50,6 @@ const projects = [
         className: "bg-[#f3d4bf] text-[#351b15]",
         github: "",
         website: "https://heras-arena.vercel.app/",
-        stack: "",
-    },
-    {
-        number: "04",
-        name: "TinyWins",
-        type: "Product · Habit tracker",
-        description:
-            "A habit tracker that turns daily actions into a contribution map, so streaks and momentum are visible at a glance.",
-        className: "bg-[#f6f7f4] text-[#122019]",
-        github: "",
-        website: "https://tinywins.frasier.dev",
         stack: "",
     },
     {
@@ -229,7 +229,7 @@ function ProjectVisual({ index }: { index: number }) {
         );
     }
 
-    if (index === 1) {
+    if (index === 2) {
         return (
             <div className="relative h-full overflow-hidden bg-[#eaf2ff] p-5 sm:p-8">
                 <iframe
@@ -258,39 +258,14 @@ function ProjectVisual({ index }: { index: number }) {
         );
     }
 
-    if (index === 3) {
+    if (index === 1) {
         return (
-            <div className="relative h-full overflow-hidden bg-[#f6f7f4] p-5 text-[#122019] sm:p-8">
-                <iframe
-                    className="absolute inset-0 z-10 h-full w-full border-0 bg-white"
-                    src="https://tinywins.frasier.dev"
-                    title="TinyWins live preview"
-                    loading="lazy"
-                />
-                <div className="relative flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#122019]/50">
-                        <span>TinyWins / Activity</span>
-                        <span>Last 26 weeks</span>
-                    </div>
-                    <div className="grid grid-cols-[repeat(26,minmax(0,1fr))] grid-rows-7 gap-1.5">
-                        {Array.from({ length: 182 }).map((_, i) => (
-                            <span
-                                className={[
-                                    "aspect-square rounded-[3px] bg-[#e1e6df]",
-                                    "aspect-square rounded-[3px] bg-[#bfe3c8]",
-                                    "aspect-square rounded-[3px] bg-[#83d19a]",
-                                    "aspect-square rounded-[3px] bg-[#3fbb68]",
-                                    "aspect-square rounded-[3px] bg-[#1a8f47]",
-                                ][(i * 7 + i) % 5]}
-                                key={i}
-                            />
-                        ))}
-                    </div>
-                    <p className="font-serif text-4xl italic leading-none tracking-[-0.06em] sm:text-6xl">
-                        Small steps, every day.
-                    </p>
-                </div>
-            </div>
+            <iframe
+                className="absolute inset-0 z-10 h-full w-full border-0 bg-white"
+                src={projects[index].website}
+                title="Bark and Board live preview"
+                loading="lazy"
+            />
         );
     }
 
@@ -409,7 +384,7 @@ export default function WorkSection() {
             gsap.from(cards, {
                 opacity: 0,
                 y: 30,
-                delay: 0.5,
+                delay: 0.2,
                 stagger: 0.8,
                 scrollTrigger: {
                     trigger: root.current,
